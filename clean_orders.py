@@ -37,9 +37,11 @@ def save(rows, path):
         for item in rows:
             writer.writerow(item)
 
-rows = load("orders_raw.csv")
-cleaned = clean(rows)
-save(cleaned, "orders_clean.csv")
-print(f"Rows read: {len(rows)}")
-print(f"Rows kept: {len(cleaned)}")
-print(f"Rows rejected: {len(rows) - len(cleaned)}")
+
+if __name__ == "__main__":
+    rows = load("orders_raw.csv")
+    cleaned = clean(rows)
+    save(cleaned, "orders_clean.csv")
+    print(f"Rows read: {len(rows)}")
+    print(f"Rows kept: {len(cleaned)}")
+    print(f"Rows rejected: {len(rows) - len(cleaned)}")
