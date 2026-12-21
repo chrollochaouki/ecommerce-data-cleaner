@@ -19,7 +19,9 @@ def clean(rows):
             continue
         if price <= 0:
             continue
-        if quantity < 0:
+        if quantity <= 0:
+            continue
+        if row["customer_email"] == "":
             continue
         signature = (row["product"], row["price"], row["customer_email"])
         if signature in seen:
