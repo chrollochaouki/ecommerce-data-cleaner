@@ -34,4 +34,26 @@ Structured as a simple ETL pipeline with three functions:
 
 ## Tech
 
-Python 3, standard `csv` module. No external dependencies.
+Python 3, standard `csv` module. pytest for tests, GitHub Actions for CI.
+
+## Tests
+
+Each validation rule in `clean()` has its own pytest test: valid rows are kept, and rows with an invalid or negative price, a zero quantity, an empty email, or a duplicate are rejected. The tests build their input rows in code, so they need no CSV file.
+
+### Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Run
+
+```bash
+pytest
+```
+
+## CI
+
+GitHub Actions runs the test suite on every push (`.github/workflows/ci.yml`). A failing test turns the commit red.
