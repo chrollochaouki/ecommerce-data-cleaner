@@ -13,7 +13,7 @@ Reads a raw orders CSV and keeps only valid rows, rejecting:
 - prices ≤ 0
 - quantities ≤ 0
 - rows with an empty customer email
-- exact duplicate orders
+- duplicate orders (same product, price and email)
 
 Outputs a clean CSV and a short report (rows read / kept / rejected).
 
@@ -57,3 +57,7 @@ pytest
 ## CI
 
 GitHub Actions runs the test suite on every push (`.github/workflows/ci.yml`). A failing test turns the commit red.
+
+## Decisions
+
+A row counts as a duplicate when it has the same product, price and customer email as an earlier row, even if its order_id is different. I chose this because counting a fake order inflates revenue, which is worse than missing a real one. The cost is that a customer who really buys the same product twice at the same price loses their second order. With more data, such as an order timestamp, I would only treat orders placed a few seconds apart as duplicates.
